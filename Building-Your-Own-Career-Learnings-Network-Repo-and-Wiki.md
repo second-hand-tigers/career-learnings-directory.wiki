@@ -1,4 +1,4 @@
-_[← career-learnings-directory](../)_
+_[← wiki Home](./Home)_
 
 # Building Your Own Career-Learnings Network Repo & Wiki
 
