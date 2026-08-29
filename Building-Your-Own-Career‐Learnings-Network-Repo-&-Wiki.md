@@ -1,6 +1,6 @@
 _[← career-learnings-directory](../)_
 
-# Building Your Own Career-Learnings Network
+# Building Your Own Career-Learnings Network Repo & Wiki
 
 This page serves two audiences at once: a contributor setting up their own `<username>-career-learnings` repo inside the second-hand-tigers network, and anyone outside this org who wants to build the same kind of thing for their own group of volunteer professionals. Both get the same content — nothing here is specific to second-hand-tigers in a way that matters to the structure itself, so there's no separate "secret" version.
 
