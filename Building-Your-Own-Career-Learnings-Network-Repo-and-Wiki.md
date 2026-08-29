@@ -33,7 +33,7 @@ Each contributor repo follows the same four-part structure:
 
 Whatever repo you're using as your reference (in this network, that's `badocter-career-learnings`, the pilot) is a reference for **structure only**: the README layout, the breadcrumb pattern, the cross-linking conventions, the image-embedding approach, the two-table Wiki Home. All of that generalizes cleanly to any contributor or any organization.
 
-The actual **topics** on a reference repo are drawn from one specific person's career. They are not a checklist. Your topics — the specific things you wish someone had told you, the specific mistakes that took you years to correct — should come from wherever your own hard-won lessons actually came from. Two contributors in the same network, or two organizations running this same pattern, should end up with visibly different topic lists. If they don't, something's been copied that shouldn't have been.
+The actual **topics** on a reference repo are drawn from one specific person's career. They are not a checklist. Your topics — the specific things you wish someone had told you, the specific mistakes that took you years to correct — should come from wherever your own hard-won lessons actually came from. Two contributors in the same network, or two organizations running this same pattern, should end up with visibly different topic lists.
 
 ## Style Conventions
 
@@ -61,7 +61,7 @@ Set `width` only and let height auto-scale, so you don't distort the image. Bake
 
 ## GitHub Platform Constraints Worth Knowing Upfront
 
-- **Private repos are fine on GitHub Free — private-repo *Wikis* are not.** The Wiki feature specifically requires a public repository on Free (Team/Enterprise lift this). If a repo needs a Wiki, it needs to be public, full stop.
+- **Private repos are available on GitHub Free — private-repo *Wikis* are not.** The Wiki feature specifically requires a public repository on Free (Team/Enterprise lift this). If a repo needs a Wiki, it needs to be public, full stop.
 - **Check history before flipping a repo to public.** Search commit history for anything that shouldn't be exposed — credentials, tokens, keys — before changing visibility. `git log --all --full-history -- "*.pem"` and a grep for common key-file markers is a reasonable first pass.
 - **If your content ever includes a versioned technical deliverable** (a model, a tool, anything with its own release history), there's a separate changelog-table convention for that — a reverse-chronological summary table with `Fix:`/`Add:`/`Update:`/`Remove:` bullet prefixes and a banner line pinning the current "official" version separately from "latest." It's overkill for ordinary wiki content; only reach for it if you actually have something versioned to track.
 
