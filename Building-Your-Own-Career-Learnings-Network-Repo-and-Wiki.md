@@ -1,74 +1,87 @@
-_[← wiki Home](./Home)_
+_[[← career-learnings-directory](https://claude.ai/)](../)_
 
-# Building Your Own Career-Learnings Network Repo & Wiki
+# Building Your Own Career-Learnings Network
 
-This page serves two audiences at once: a contributor setting up their own `<username>-career-learnings` repo inside the second-hand-tigers network, and anyone outside this org who wants to build the same kind of thing for their own group of volunteer professionals. Both get the same content — nothing here is specific to second-hand-tigers in a way that matters to the structure itself, so there's no separate "secret" version.
+This page is for two audiences at once: second-hand-tigers contributors setting up their own `<username>-career-learnings` repo, and anyone outside the org who wants to replicate this pattern for their own organization or site. Both get the same answer, because the pattern isn't org-specific.
+
+If you're a contributor working with an AI assistant (Claude or otherwise) to draft your wiki pages, the short version is at the bottom: **give it your outline, your repo name, and a link to this page.** Everything above that is the "why" and the conventions the assistant needs to follow.
 
 ## The Overall Shape
 
-The network is a small hierarchy, not a flat pile of repos:
+The structure is three layers, not a flat list of repos:
 
-- An **org hub** (the "Learning Hub" profile README) is the single switchboard, presenting Topic Areas and Career Learnings as parallel sibling categories.
-- A **directory repo** (this one) lists every career-learnings contributor and links out to each of their repos.
-- Each **contributor repo** is self-contained: its own README, Wiki, Project board, and `/slides` folder.
+```
+org hub  →  career-learnings-directory  →  <username>-career-learnings (yours)
+```
 
-The important design choice is what's deliberately *missing*: contributor repos don't link sideways to each other, and they don't link sideways to the discipline-based project repos either. Every cross-repo pointer routes through the hub or the directory instead. That's not an aesthetic preference — it's what keeps the network from becoming an N-to-M maintenance problem as more contributors join. A lateral link from Repo A to Repo B is one more thing that needs updating if B ever moves or gets renamed; an upward breadcrumb to a hub is a single fixed link that never needs touching. Use upward breadcrumbs everywhere, and resist the urge to add sideways ones no matter how convenient they'd be in the moment.
+The **org hub** is a single switchboard — it lists Topic Areas and Career Learnings as parallel sibling categories and links down into each. The **directory repo** lists every contributor and links down into their individual repos. Each **contributor repo** is self-contained: its own README, Wiki, Project board, and `/slides` folder.
+
+Deliberately **not** part of this shape: sideways links between contributor repos, or between a contributor repo and unrelated topic-area repos. As more repos get added on both sides, direct sibling-to-sibling links create an N-to-1 (soon N-to-M) maintenance burden with no natural stopping point — every repo would need to know about every other repo, and the list keeps changing. Instead, every repo gets one **upward breadcrumb** back to the hub above it (`_[← Learning Hub](...)_` or `_[← career-learnings-directory](../)_`) — a single fixed link that never needs updating as new repos are added. That's ordinary navigation hygiene, not a maintenance burden, and it's why you'll see it at the top of every page in this network, including this one.
 
 ## Naming Convention
 
-Contributor repos are named `<github-username>-career-learnings`. This is finalized for second-hand-tigers, and it's a pattern worth adopting elsewhere too: usernames are already unique, so you get uniqueness for free, and it visibly distinguishes contributor repos from discipline-based project repos, which follow a different pattern (e.g. `chem-eng-projects-MogasDebenz`) on purpose — they're a different kind of thing and don't need to look alike.
-
-Whatever naming convention you pick, decide it early and treat it as settled. Renaming a repo later means finding and fixing every full URL that points into it — cross-links in wiki footers, README call-to-actions, directory table rows — and that cost only grows as more content gets written.
+`<github-username>-career-learnings` — anchored to your actual GitHub username, not your full name, so the pattern stays self-documenting for whoever comes after you. Settle on your naming convention before you build anything: URLs end up baked into wiki page footers, README links, and the directory's contributor table, and a rename later is expensive precisely because it touches all of those places at once.
 
 ## Repo Layout
 
-Each contributor repo follows the same four-part structure:
+Four parts, all inside your own repo:
 
-- **README.md** — the public front door. Funnel readers toward the Wiki quickly: a short intro, then a prominent call-to-action linking to one or two flagship pages, before any "Why This Exists" framing prose. Don't make people scroll past your mission statement to find the actual content — put a link at the top too, even if a fuller explanation of the Wiki comes later on the page.
-- **Wiki** — where the actual content lives, organized as a Home page with a table of topic pages, plus (optionally) a second table for **Job Aids**: reusable checklists, templates, or standalone case studies that don't need the surrounding narrative of a topic page to be useful on their own (this page is an example of one).
-- **Project board** — a personal working backlog. A simple three-column board — Not Started → Drafted → Posted — works better for solo content work than GitHub's curated sprint templates, which carry fields (Estimate, Iteration) built for team workflows you don't need. Note that GitHub's built-in "issue closed → move to Done" automation targets a column literally named "Done"; if you rename that column (to "Posted," say), either keep a column named "Done" too or manually repoint the workflow.
-- **`/slides`** — source material: the original talk, deck, or notes the content is drawn from, organized by topic subfolder once you have more than a couple.
+1. **README.md** — the funnel. Intro → why this exists → a topics table (page name + one-line description) → how the repo is organized (Wiki / Issues-Projects / `/slides`) → an About Me section. The README is where a first-time visitor lands; it should never just restate what the Wiki Home page says.
+2. **Wiki, with a two-table Home page** — a **Career Development Topics** table (mirrors the README's table, but this is the real navigation index) and a **Job Aids** table (starts empty; fill it in as reusable checklists, templates, or worksheets emerge from your content — don't force it before something is actually reusable).
+3. **Project board** — start from a blank **Board**, not one of GitHub's curated templates (Team backlog, Iterative development, etc.) — those carry Sprint/Estimate/iteration fields built for team workflows that just add overhead for a single-person content backlog. Three columns work well: **Not Started → Drafted → Posted**, more precise than generic To Do/In Progress/Done for tracking a wiki page's actual lifecycle. One caveat: GitHub's built-in "closing an issue moves it to Done" workflow targets a status column literally named **Done**. If you rename that column (e.g. to "Posted"), either keep a column named exactly "Done" too, or repoint the workflow yourself (Project menu → Workflows → "Item closed") — otherwise a closed issue can spawn a stray new "Done" column instead of landing where you renamed it.
+4. **`/slides`** — original source material (decks, docs), organized by topic, that your wiki pages draw from.
 
-## Structure vs. Content — What to Copy, What to Make Your Own
+## Structure vs. Content
 
-Whatever repo you're using as your reference (in this network, that's `badocter-career-learnings`, the pilot) is a reference for **structure only**: the README layout, the breadcrumb pattern, the cross-linking conventions, the image-embedding approach, the two-table Wiki Home. All of that generalizes cleanly to any contributor or any organization.
+This is the distinction that matters most if you're starting from an existing contributor's repo as a reference: **copy the scaffolding, not the topics.** The four-part layout above, the naming convention, the style conventions below — all of that is meant to be reused directly. The actual topic list is not. Two contributors, or two organizations running this pattern, should end up with visibly different topic lists, because your career and theirs aren't the same career. If they don't end up different, something got copied that shouldn't have been.
 
-The actual **topics** on a reference repo are drawn from one specific person's career. They are not a checklist. Your topics — the specific things you wish someone had told you, the specific mistakes that took you years to correct — should come from wherever your own hard-won lessons actually came from. Two contributors in the same network, or two organizations running this same pattern, should end up with visibly different topic lists.
+In practice this means: when you (or an assistant helping you) look at an existing repo like `badocter-career-learnings`, treat its page structure, its cross-linking style, and its Related-footer pattern as the template — not its subject matter. Your outline replaces the topic list entirely; the conventions below are what stay constant.
 
 ## Style Conventions
 
-These fell out of building the pilot, aren't enforced by any tooling, and are worth adopting as-is if you want your network's repos to feel like one coherent thing rather than a pile of unrelated wikis:
-
-**Navigation.** Every wiki page except a repo's own Home opens with an italicized breadcrumb back to where it's reached from: `_[← Back to Wiki Home](./Home)_` for a top-level topic page, or `_[← Parent Page Name](./Parent-Page-Slug)_` for a page that's really a sub-page of another (a case study that hangs off the topic page introducing it, rather than off Home directly). Every README opens with a breadcrumb up to its directory.
-
-**Cross-link, don't duplicate.** When a topic belongs on more than one page, tease it briefly where it comes up and link to where it's actually covered — down to a specific section anchor (`./Some-Page#some-heading`) when that's more precise than linking the whole page. Re-explaining the same idea in two places just means one of them drifts out of date.
-
-**Closing footer.** End topic pages with a horizontal rule and a `_Related: ..._` line linking to whatever else they connect to thematically.
-
-**Images.** GitHub's markdown renderer silently strips `style` attributes from wikis and READMEs — don't lose time chasing why a border or size isn't rendering. Use plain HTML instead:
-
-```html
-<p align="center">
-  <img width="500" alt="describe the image for accessibility" src="..." />
-</p>
-```
-
-Set `width` only and let height auto-scale, so you don't distort the image. Bake any border into the image file itself before uploading. For anything that isn't your own original material — a meme, a personal photo — add a short italic caption saying what it is and why you're comfortable using it.
-
-**Naming people.** Default to initials for anyone you mention who isn't a public figure in that context — a mentor, a colleague, a predecessor. Two exceptions: use someone's actual name if it's genuinely what they go by (a real nickname is different from an initialism chosen for privacy), and use full legal names when citing something genuinely public tied to them — a patent, a published paper — even if you refer to the same person by initials elsewhere in the same narrative. If an anecdote reflects poorly on someone, leave them unnamed entirely, not even initials.
-
-**Tables.** Use them for anything genuinely tabular — stage models, comparison frameworks, received/provided breakdowns — rather than forcing it into prose. Use `-` for bullets inside table cells, not `•`, for more reliable rendering across GitHub's markdown contexts.
+- **Breadcrumb at the top of every page.** Wiki pages: `_[← Back to Wiki Home](./Home)_`. Sub-pages nested under a topic (e.g. a single pop-culture reference page): `_[← <Parent Page Title>](./Parent-Page-Slug)_`. The Home page itself and the README link upward to whatever sits above them in the org shape.
+- **Cross-link, don't duplicate.** When a topic belongs more naturally on a different page — including one that doesn't exist yet — tease it briefly where it comes up and link forward, rather than writing the same content in two places. Use in-page anchors (`./Page-Name#specific-heading`) when you're pointing at one section of a longer page, not just the page as a whole.
+- **`_Related: ..._` footer.** Every substantive page ends with a single italicized line linking to the 2-4 pages it's most connected to, separated by ` · `. This is the page's own local navigation, distinct from the Home page's full topic table.
+- **Images:** GitHub's markdown sanitizer strips `style` attributes silently (no error — the effect, like a border, just doesn't render). Bake any border into the image itself before uploading. Use raw HTML for sizing and centering instead, since GitHub *does* respect these:
+  ```html
+  <p align="center">
+    <img width="500" alt="describe the image for screen readers" src="[asset-url]" />
+  </p>
+  ```
+  Set only `width` (omit `height`) so the image scales proportionally without distortion risk. Always write a real `alt` description — these pages are meant to be read by people using screen readers too, not just seen.
+- **Naming real people in anecdotes:** initials by default. Real nicknames and public-record full names (e.g., patent co-inventors, published-paper co-authors) are the exception, used only where the person's actual identity is already a matter of public record. Give full anonymity to anyone in an unflattering anecdote, regardless of how minor.
+- **Tables:** use `-` for bullets inside multi-line cells, not `•` — it renders more reliably across GitHub's different markdown contexts. Escape any literal `|` inside cell text as `\|` or it will break the row.
+- **Team framing over individual credit.** Where a page describes an accomplishment, default to "as part of a team" phrasing rather than solo credit-taking — and when a specific number of collaborators is known, name that it was a team effort explicitly rather than implying otherwise.
+- **Anecdote before framework, when there's a real anecdote to tell.** Leading with the stakes (what went wrong, what it cost) before the practical how-to tends to land better than the reverse — the same "urgency before plan" structure Kotter's change-management writing argues for generally. Not a hard rule — use it when a genuine anecdote exists, don't manufacture one to fit the pattern.
+- **Frameworks and assessments (MBTI, Core Strengths, or your own equivalent):** give just enough to be useful in context, and point elsewhere (a book, a citation, an external link) for the full framework rather than reproducing it. A partial, decontextualized version of someone else's assessment framework does readers a disservice.
 
 ## GitHub Platform Constraints Worth Knowing Upfront
 
-- **Private repos are available on GitHub Free — private-repo *Wikis* are not.** The Wiki feature specifically requires a public repository on Free (Team/Enterprise lift this). If a repo needs a Wiki, it needs to be public, full stop.
-- **Check history before flipping a repo to public.** Search commit history for anything that shouldn't be exposed — credentials, tokens, keys — before changing visibility. `git log --all --full-history -- "*.pem"` and a grep for common key-file markers is a reasonable first pass.
-- **If your content ever includes a versioned technical deliverable** (a model, a tool, anything with its own release history), there's a separate changelog-table convention for that — a reverse-chronological summary table with `Fix:`/`Add:`/`Update:`/`Remove:` bullet prefixes and a banner line pinning the current "official" version separately from "latest." It's overkill for ordinary wiki content; only reach for it if you actually have something versioned to track.
+- **GitHub Free only allows wikis on public repos.** A private repo can't have a wiki on Free — Team/Enterprise is required for that. This is why every repo in this network is public.
+- **Before flipping a repo from private to public** (or before your first push if you started public), check commit history for anything you wouldn't want exposed — credentials, keys, internal-only notes. `git log --all --full-history -- "*.pem"` plus a grep for `BEGIN RSA PRIVATE KEY` is a reasonable first pass if you're not sure.
+- **Wikis have a soft 5,000-file limit,** but editing the same page repeatedly does not count against it — a wiki is a git repo under the hood, so repeated saves are just new commits to one file, not new files. The more realistic constraint is per-page size (roughly 0.5MB / ~484,000 characters).
+- **If any of your content tracks a versioned artifact** (a simulation model, a changing dataset, anything with its own version numbers) rather than being a static reference page, a separate changelog-table convention exists for that — ask whoever maintains this network for the format, or default to a reverse-chronological table with Version / Date / Author / Summary / Issue(s) columns.
 
 ## On Invitation vs. Open Contribution
 
-This network currently invites contributors individually rather than taking open applications — that's a choice about *this* org, not a requirement of the pattern itself. Nothing about the structure above depends on how contributors are recruited; an open-application model works just as well with the same repo layout, naming convention, and style guide. Pick whichever recruitment model fits your own group.
+How new contributors join this specific network (invitation, application, open sign-up) is a separate decision from the structural pattern documented on this page. Don't assume invite-only — or open contribution — is a requirement of the approach itself; it's a choice each organization running this pattern makes independently.
 
 ## Still Evolving
 
-Whether contributor repos eventually become formal GitHub template repos, rather than being set up by hand each time, is still an open question here — worth deciding once enough contributors exist to know what actually needs templating versus what benefits from starting fresh each time.
+Whether contributor repos eventually become a formal GitHub template repo (Settings → Template repository) is still an open question, pending more contributors actually using this pattern. If you're piloting this for your own organization, you don't need to wait for that decision — everything on this page works today without it.
+
+## Using This Page With an AI Assistant
+
+If you're using Claude (or another AI assistant) to help draft your wiki pages, you don't need access to anyone else's account, project, or prior conversation to get consistent results. Give the assistant three things:
+
+1. **Your detailed outline** — the topics and content for your own pages. This is yours; nothing here dictates what it should say.
+2. **Your repo name** — `<your-github-username>-career-learnings`.
+3. **A link to this page** (or paste its content directly if the assistant can't fetch URLs) — so it applies the same breadcrumb, cross-linking, footer, image, and naming conventions used across this network, without reproducing anyone else's actual content.
+
+That's the whole handoff. A prompt along these lines works well as a starting message in a new conversation:
+
+> I'm building the wiki for my `<username>-career-learnings` repo, part of the second-hand-tigers career-learnings network. Please follow the structural and style conventions described here: [link to this page]. My outline is: [outline]. Draft the Wiki Home page and the first topic page, [topic name].
+
+---
+
+_Related: [[career-learnings-directory README](https://claude.ai/)](../) · [[org hub](https://github.com/second-hand-tigers)](https://github.com/second-hand-tigers)_
