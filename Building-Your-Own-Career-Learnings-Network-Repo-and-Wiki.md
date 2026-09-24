@@ -26,7 +26,7 @@ Deliberately **not** part of this shape: sideways links between contributor repo
 
 Four parts, all inside your own repo:
 
-1. **README.md and a matching GitHub Pages `index.md`.** The README is the repo view; `index.md` is the reader-facing site. Both lead with a **Where to Start** table (bottom line up front: the content comes first), then Other Topics, why this exists, how the repo is organized, and About Me. Each carries a "Toggle to Page View / Repo View" link to the other. Links in `index.md` use Pages URLs (`https://<org>.github.io/<repo>/`); wiki links stay on github.com, since wikis aren't served by Pages.
+1. **README.md and a matching GitHub Pages `index.md`.** The README is the repo view; `index.md` is the reader-facing site. Both lead with a **Where to Start** table (bottom line up front: the content comes first), then Other Topics, why this exists, how the repo is organized, and About Me. The README carries a "Toggle to Page View" link; `index.md` deliberately has no link back to the repo view, so readers stay on the site. Links in `index.md` use Pages URLs (`https://<org>.github.io/<repo>/`); wiki links stay on github.com, since wikis aren't served by Pages.
 2. **Wiki, with a Home page that mirrors the README's topic tables** (Where to Start, Other Topics, About the Author), plus a **Job Aids** table that starts empty. Fill it in as reusable checklists, templates, or worksheets emerge; don't force it before something is actually reusable.
 3. **Project board** — start from a blank **Board**, not one of GitHub's curated templates (Team backlog, Iterative development, etc.) — those carry Sprint/Estimate/iteration fields built for team workflows that just add overhead for a single-person content backlog. Three columns work well: **Not Started → Drafted → Posted**, more precise than generic To Do/In Progress/Done for tracking a wiki page's actual lifecycle. One caveat: GitHub's built-in "closing an issue moves it to Done" workflow targets a status column literally named **Done**. If you rename that column (e.g. to "Posted"), either keep a column named exactly "Done" too, or repoint the workflow yourself (Project menu → Workflows → "Item closed") — otherwise a closed issue can spawn a stray new "Done" column instead of landing where you renamed it.
 4. **`/slides`** — original source material (decks, docs), organized by topic, that your wiki pages draw from.
@@ -45,11 +45,11 @@ In practice this means: when you (or an assistant helping you) look at an existi
 - **`_Related: ..._` footer.** Every substantive page ends with a single italicized line linking to the 2-4 pages it's most connected to, separated by ` · `. This is the page's own local navigation, distinct from the Home page's full topic table.
 - **Blank line before every table, list, or blockquote.** GitHub's renderer tolerates a missing one; the GitHub Pages renderer doesn't, and it will fold the table into the paragraph above it.
 - **Images:** GitHub's markdown sanitizer strips `style` attributes silently (no error — the effect, like a border, just doesn't render). Bake any border into the image itself before uploading. Use raw HTML for sizing and centering instead, since GitHub *does* respect these:
-  ```html
+```html
   <p align="center">
     <img width="500" alt="describe the image for screen readers" src="[asset-url]" />
   </p>
-  ```
+```
   Set only `width` (omit `height`) so the image scales proportionally without distortion risk. Always write a real `alt` description — these pages are meant to be read by people using screen readers too, not just seen.
 - **Naming real people in anecdotes:** initials by default. Full names are the exception, used where the person's identity is already a matter of public record (patent co-inventors, published-paper co-authors) or where the person has agreed to be named. Give full anonymity to anyone in an unflattering anecdote, regardless of how minor.
 - **Tables:** use `-` for bullets inside multi-line cells, not `•` — it renders more reliably across GitHub's different markdown contexts. Escape any literal `|` inside cell text as `\|` or it will break the row.
