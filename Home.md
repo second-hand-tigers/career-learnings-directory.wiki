@@ -1,4 +1,4 @@
-_[← career-learnings-directory](../)_
+_[← career-learnings-directory](https://second-hand-tigers.github.io/career-learnings-directory/)_
 
 Welcome to the career-learnings-directory wiki!
 
