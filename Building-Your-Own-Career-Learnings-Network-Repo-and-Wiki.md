@@ -68,9 +68,9 @@ In practice this means: when you (or an assistant helping you) look at an existi
 
 How new contributors join this specific network (invitation, application, open sign-up) is a separate decision from the structural pattern documented on this page. Don't assume invite-only — or open contribution — is a requirement of the approach itself; it's a choice each organization running this pattern makes independently.
 
-## Still Evolving
+## Starting From the Template
 
-Whether contributor repos eventually become a formal GitHub template repo (Settings → Template repository) is still an open question, pending more contributors actually using this pattern. If you're piloting this for your own organization, you don't need to wait for that decision — everything on this page works today without it.
+Contributor repos start from the [career-learnings-template](https://github.com/second-hand-tigers/career-learnings-template) repo. Use GitHub's **Use this template** button to create your own `<username>-career-learnings` repo, then follow its [SETUP-GUIDE](https://github.com/second-hand-tigers/career-learnings-template/blob/main/SETUP-GUIDE.md) to finish the setup. If you're piloting this pattern for your own organization, the template is a reasonable starting point to copy as well — just replace the second-hand-tigers links with your own.
 
 ## Using This Page With an AI Assistant
 
